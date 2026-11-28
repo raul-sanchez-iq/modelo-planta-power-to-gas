@@ -51,6 +51,25 @@ Cada módulo se desarrolla en cuatro pasos:
 3. **Revisión y validación:** el código se revisa línea a línea y se valida con tests propios.
 4. **Documentación:** se publica el módulo con su especificación y sus tests.
 
+## Validación frente al TFG
+
+El script `comparar_tfg.py` compara los resultados del modelo en Python del reactor IC  con los resultados de mi TFG.
+Se considera que un resultado coincide si el error relativo es menor que 0.1 %.
+
+Resultado: todos coinciden salvo la velocidad ascensional (TFG: 1,48 m/h; modelo: 1,49 m/h, error del 0,68 %). El valor exacto es 1,488 m/h: el TFG lo recoge truncado en lugar de redondeado, así que la diferencia es un error de redondeo del TFG y no del modelo.
+
+## Análisis de escenarios
+
+El script `escenarios_TFG.py` lee los casos de `datos/escenarios.xlsx` y calcula, para cada uno, el volumen del reactor, el TRH, la velocidad ascensional y el caudal de biogás.
+El escenario «Error eta» no es válido a propósito: se introduce η = 82 en lugar de 0,82, un valor fuera del rango 0–1, y el modelo lo rechaza.
+
+Conclusiones:
+- Con el caudal ±20 %, el volumen del reactor y el biogás cambian en la misma proporción, mientras que el TRH y la velocidad ascensional no cambian.
+- Con agua más diluida (S0 = 3 kg DQO/m³ en lugar de 5,6), la velocidad ascensional sube de 1,49 a 2,78 m/h, porque v_a = COV·H / (24·S0). Aumenta el riesgo de arrastre de la biomasa fuera del reactor.
+- Con una COV más alta (15 en lugar de 10) se obtiene el mismo biogás con un reactor más pequeño (2.076 m³ frente a 3.114 m³), pero la velocidad ascensional sube a 2,23 m/h.
+
+![Biogás por escenarios](docs/biogas_escenarios.png)
+
 ## Datos
 
 Todos los datos proceden del TFG (bibliografía y cálculos de diseño propios).
