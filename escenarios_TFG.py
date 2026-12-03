@@ -15,7 +15,7 @@ for _, fila in df.iterrows():
     entradas=fila[['Q','S0','COV','H','eta']].to_dict()
     resultado=reactor_anaerobio_ic(**entradas)
     if resultado is None:
-        print(f"Escenario {fila['escenario']} no valido")
+        print(f"Escenario {fila['escenario']} no válido")
         continue
     resultado['escenario']=fila['escenario']
     filas.append(resultado)
@@ -23,8 +23,8 @@ tabla=pd.DataFrame(filas)
 tabla=tabla.set_index('escenario')
 print(tabla[['V_util_m3', 'TRH_d', 'v_a_m_h', 'Q_biogas_Nm3_d']])
 plt.bar(tabla.index,tabla['Q_biogas_Nm3_d'])
-plt.title('Caudal de biogas por escenario')
-plt.ylabel('Caudal de biogas(Nm3/d)')
+plt.title('Caudal de biogás por escenario')
+plt.ylabel('Caudal de biogás (Nm³/d)')
 plt.xticks(rotation=45)
 plt.savefig(raiz/'resultados'/'biogas_escenarios.png',dpi=150,bbox_inches='tight')
 plt.show()
