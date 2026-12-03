@@ -28,6 +28,14 @@ from reactor_ic import reactor_anaerobio_ic
 r = reactor_anaerobio_ic(Q=3000, S0=3.2)   # otro caudal y otra DQO
 print(r["V_util_m3"], r["Q_biogas_Nm3_d"])
 ```
+```
+python comparar_tfg.py
+```
+Compara los resultados del modelo con los valores del TFG.
+```
+python escenarios_TFG.py
+```
+Calcula escenarios que están recogidos en un Excel, guarda un gráfico y un Excel de resultados en `resultados/`.
 
 ## Tests
 
