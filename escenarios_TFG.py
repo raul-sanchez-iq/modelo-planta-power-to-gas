@@ -1,13 +1,17 @@
-import pandas as pd
 import sys
 from pathlib import Path
+
 import matplotlib.pyplot as plt
-raiz=Path(__file__).parent
-sys.path.insert(0,str(raiz/'src'))
+import pandas as pd
+
+raiz = Path(__file__).parent
+(raiz / "resultados").mkdir(exist_ok=True)
+sys.path.insert(0, str(raiz / "src"))
 from reactor_ic import reactor_anaerobio_ic
+
 df=pd.read_excel(raiz/'datos'/'escenarios.xlsx')
 filas=[]
-for i,fila in df.iterrows():
+for _, fila in df.iterrows():
     entradas=fila[['Q','S0','COV','H','eta']].to_dict()
     resultado=reactor_anaerobio_ic(**entradas)
     if resultado is None:
