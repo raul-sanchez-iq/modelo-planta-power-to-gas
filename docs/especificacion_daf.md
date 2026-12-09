@@ -58,9 +58,10 @@ Nota sobre las concentraciones de salida (11 a 13): se aplica el rendimiento dir
 
 La función devuelve `None` si:
 
-- el caudal, la carga hidráulica, el TRH, las densidades o la relación A/S son menores o iguales que 0;
+- el caudal, la carga hidráulica, el TRH, la relación largo/ancho, la relación A/S o las densidades son menores o iguales que 0;
 - el factor de seguridad es negativo;
-- algún rendimiento o la materia seca está fuera del intervalo [0, 1];
+- algún rendimiento (SST, DBO₅ o A&G) está fuera del intervalo de 0 a 1;
+- la materia seca es menor o igual que 0 o mayor que 1 (con 0 dividiría en el cálculo del fango flotante);
 - alguna concentración de entrada es negativa.
 
 ## Discrepancias con el TFG
