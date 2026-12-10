@@ -97,7 +97,7 @@ def daf(
         "m_aire_kg_d": m_aire_kg_d,
         "Q_aire_m3_d": Q_aire_m3_d,
         "Q_flot_m3_d": Q_flot_m3_d,
-        "Qclar_m3_d": Qclar_m3_d,
+        "Q_clar_m3_d": Qclar_m3_d,
         "SST_s_mg_l": SST_s_mg_l,
         "DBO5_s_mg_l": DBO5_s_mg_l,
         "AG_s_mg_l": AG_s_mg_l,
