@@ -10,6 +10,7 @@ en mi Trabajo de Fin de Grado en Ingeniería Química (Universidad de Valladolid
 |---|---|---|---|
 | `src/reactor_ic.py` | Reactor anaerobio de circulación interna (IC) | `tests/test_reactor_ic.py` | ✅ Validado con los resultados del TFG |
 | `src/daf.py` | Flotación por aire disuelto (DAF) de la línea de agua | `tests/test_daf.py` | ✅ Verificado con la especificación; discrepancias del TFG documentadas |
+| `src/sedimentador.py` | Sedimentador primario (una o varias unidades en paralelo) | `tests/test_sedimentador.py` | ✅ Verificado con la especificación; discrepancias del TFG documentadas |
 
 ## Cómo usarlo
 
@@ -36,6 +37,14 @@ python src/daf.py
 
 Calcula el DAF con los datos del TFG y muestra sus 14 resultados (caudal de diseño, área, ancho, largo, volumen, altura, sólidos separados, aire, fango flotante, caudal clarificado y concentraciones de salida).
 
+
+```
+python src/sedimentador.py
+```
+
+Calcula el sedimentador primario con los datos del TFG y muestra sus 16 resultados (áreas, diámetro por unidad, volumen, TRH, fango producido, caudales de fango y de salida y concentraciones de salida).
+
+
 ```
 python comparar_tfg.py
 ```
@@ -47,6 +56,7 @@ python escenarios_TFG.py
 ```
 
 Calcula escenarios que están recogidos en un Excel, guarda un gráfico y un Excel de resultados en `resultados/`.
+
 
 ## Tests
 
@@ -71,12 +81,25 @@ Los tests del DAF comprueban:
 - **Proporcionalidad:** al duplicar el caudal se duplican el área, el volumen y los caudales de fango y aire, y no cambian la altura ni las concentraciones de salida.
 - **Coherencia:** caudal clarificado + fango = caudal de diseño, y ancho × largo = área.
 - **Entradas inválidas:** caudales, densidades o rendimientos imposibles se rechazan.
+```
+python tests/test_sedimentador.py
+```
+
+Los tests del sedimentador comprueban:
+
+- **Caso de referencia:** reproduce los valores de la especificación y, con tolerancia, los redondeos del TFG.
+- **Dos unidades:** el área total, el volumen y el TRH no cambian; el diámetro de cada unidad se divide entre √2.
+- **Límite del TRH:** con 1.8 m de altura no cumple el mínimo de 2 h; con 1.9 m sí.
+- **Balance de caudal:** caudal de salida más caudal de fango es igual al caudal de entrada.
+- **Sin eliminación:** con rendimientos nulos, las concentraciones de salida son las de entrada.
+- **Entradas inválidas:** los datos imposibles se rechazan.
+
 
 ## Metodología
 
 Cada módulo se desarrolla en cuatro pasos:
 
-1. **Especificación:** ecuaciones, supuestos y casos de prueba extraídos del TFG (por ejemplo, [`docs/especificacion_daf.md`](docs/especificacion_daf.md)).
+1. **Especificación:** ecuaciones, supuestos y casos de prueba extraídos del TFG (por ejemplo, [`docs/especificacion_daf.md`](docs/especificacion_daf.md) y [`docs/especificacion_sedimentador.md`](docs/especificacion_sedimentador.md)).
 2. **Borrador con IA:** el código se genera a partir de esa especificación (ver `docs/`).
 3. **Revisión y validación:** el código se revisa línea a línea y se valida con tests propios.
 4. **Documentación:** se publica el módulo con su especificación y sus tests.
@@ -96,6 +119,17 @@ La especificación está en [`docs/especificacion_daf.md`](docs/especificacion_d
 
 - El exponente de la ecuación de sólidos separados está impreso como 10⁻⁵; el resultado del TFG (14 700 kg SS/d) solo sale con 10⁻³.
 - El caudal de aire del TFG (882 m³/d) resulta de multiplicar por la densidad en vez de dividir; el valor correcto es 612,5 m³/d.
+
+
+### Sedimentador
+
+La especificación está en [`docs/especificacion_sedimentador.md`](docs/especificacion_sedimentador.md). Al validar el módulo con el TFG y su hoja de cálculo se han documentado estas discrepancias:
+
+- El texto del TFG indica una DQO de entrada de 6400 mg/L y una DBO₅ de salida de 1050 mg/L; la hoja de cálculo usa 8000 y 2000 mg/L, y el módulo sigue la hoja. El 1050 coincide con el SST de entrada, probablemente un error de copia.
+- El TFG fija un diámetro de 18 m. El módulo lo calcula desde la velocidad ascensional de diseño (0.922 m/h) y obtiene 18.003 m, una diferencia de redondeo del 0.03 % en el área.
+
+**Mejora de diseño respecto al TFG:** el módulo dimensiona el sedimentador desde la velocidad ascensional de diseño y admite varias unidades en paralelo (`n_unidades`), mientras que el TFG fija un único sedimentador de 18 m. Con `n_unidades = 1` reproduce el TFG.
+
 
 ## Análisis de escenarios
 
