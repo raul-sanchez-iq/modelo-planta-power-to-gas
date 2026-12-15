@@ -5,16 +5,16 @@ Esta especificación define qué entra, qué parámetros de diseño se usan, qu�
 
 ## Entradas
 
-| Variable | Valor del TFG | Unidad | Origen |
-|---|---|---|---|
-| Caudal entrada (Q) | 5632.5 | m³/d | Salida del DAF (`Q_clar_m3_d`) |
-| DQO total | 8000 | mg O₂/L | Caracterización inicial (el DAF no la elimina) |
-| DBO₅ | 2000 | mg O₂/L | Salida del DAF (`DBO5_s_mg_l`) |
-| Sólidos en suspensión (SST) | 1050 | mg/L | Salida del DAF (`SST_s_mg_l`) |
-| Aceites y grasas (A&G) | 80 | mg/L | Salida del DAF (`AG_s_mg_l`) |
-| Nitrógeno total | 500 | mg N/L | Caracterización inicial |
-| Fósforo total | 80 | mg P/L | Caracterización inicial |
-| pH | 7.5 | – | Caracterización inicial |
+| Entrada | Variable | Valor del TFG | Unidad | Origen |
+|---|---|---|---|---|
+| Caudal | `Q_m3_d` | 5632.5 | m³/d | Salida del DAF (`Q_clar_m3_d`) |
+| DQO total | `DQO_mg_O2_l` | 8000 | mg O₂/L | Caracterización inicial (el DAF no la elimina) |
+| DBO₅ | `DBO5_mg_O2_l` | 2000 | mg O₂/L | Salida del DAF (`DBO5_s_mg_l`) |
+| Sólidos en suspensión (SST) | `SST_mg_l` | 1050 | mg/L | Salida del DAF (`SST_s_mg_l`) |
+| Aceites y grasas (A&G) | `A_G_mg_l` | 80 | mg/L | Salida del DAF (`AG_s_mg_l`) |
+| Nitrógeno total | `N_total_mg_l` | 500 | mg N/L | Caracterización inicial |
+| Fósforo total | `P_total_mg_l` | 80 | mg P/L | Caracterización inicial |
+| pH | `pH` | 7.5 | – | Caracterización inicial |
 
 ## Parámetros de diseño
 
