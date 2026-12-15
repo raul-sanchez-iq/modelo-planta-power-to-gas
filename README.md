@@ -10,6 +10,7 @@ en mi Trabajo de Fin de Grado en Ingeniería Química (Universidad de Valladolid
 |---|---|---|---|
 | `src/reactor_ic.py` | Reactor anaerobio de circulación interna (IC) | `tests/test_reactor_ic.py` | ✅ Validado con los resultados del TFG |
 | `src/daf.py` | Flotación por aire disuelto (DAF) de la línea de agua | `tests/test_daf.py` | ✅ Verificado con la especificación; discrepancias del TFG documentadas |
+
 ## Cómo usarlo
 
 Requiere Python 3. Desde la carpeta del proyecto:
@@ -29,14 +30,11 @@ r = reactor_anaerobio_ic(Q=3000, S0=3.2)   # otro caudal y otra DQO
 print(r["V_util_m3"], r["Q_biogas_Nm3_d"])
 ```
 
-
 ```
 python src/daf.py
 ```
 
-
 Calcula el DAF con los datos del TFG y muestra sus 14 resultados (caudal de diseño, área, ancho, largo, volumen, altura, sólidos separados, aire, fango flotante, caudal clarificado y concentraciones de salida).
-
 
 ```
 python comparar_tfg.py
@@ -44,11 +42,9 @@ python comparar_tfg.py
 
 Compara los resultados del modelo con los valores del TFG.
 
-
 ```
 python escenarios_TFG.py
 ```
-
 
 Calcula escenarios que están recogidos en un Excel, guarda un gráfico y un Excel de resultados en `resultados/`.
 
@@ -58,17 +54,17 @@ Calcula escenarios que están recogidos en un Excel, guarda un gráfico y un Exc
 python tests/test_reactor_ic.py
 ```
 
-Los tests comprueban cuatro cosas:
+Los tests del reactor comprueban cuatro cosas:
 
 - **Caso de referencia:** reproduce los resultados del TFG (volumen, biogás y purga).
 - **Comportamiento físico:** al duplicar el caudal, el volumen se duplica y el TRH no cambia (TRH = S0/COV); al duplicar la altura, la sección se reduce a la mitad.
 - **Coherencia interna:** el caudal de biogás es coherente con el de metano y la riqueza de CH4.
 - **Entradas inválidas:** los datos imposibles (caudales negativos, eficiencias mayores que 1) se rechazan.
 
-
 ```
 python tests/test_daf.py
 ```
+
 Los tests del DAF comprueban:
 
 - **Caso de referencia:** reproduce los valores de la especificación.
@@ -80,12 +76,13 @@ Los tests del DAF comprueban:
 
 Cada módulo se desarrolla en cuatro pasos:
 
-1. **Especificación:** ecuaciones, supuestos y casos de prueba extraídos del TFG.
+1. **Especificación:** ecuaciones, supuestos y casos de prueba extraídos del TFG (por ejemplo, [`docs/especificacion_daf.md`](docs/especificacion_daf.md)).
 2. **Borrador con IA:** el código se genera a partir de esa especificación (ver `docs/`).
 3. **Revisión y validación:** el código se revisa línea a línea y se valida con tests propios.
 4. **Documentación:** se publica el módulo con su especificación y sus tests.
 
 ## Validación frente al TFG
+
 ### Reactor IC
 
 El script `comparar_tfg.py` compara los resultados del modelo en Python del reactor IC con los resultados de mi TFG.
@@ -99,7 +96,6 @@ La especificación está en [`docs/especificacion_daf.md`](docs/especificacion_d
 
 - El exponente de la ecuación de sólidos separados está impreso como 10⁻⁵; el resultado del TFG (14 700 kg SS/d) solo sale con 10⁻³.
 - El caudal de aire del TFG (882 m³/d) resulta de multiplicar por la densidad en vez de dividir; el valor correcto es 612,5 m³/d.
-
 
 ## Análisis de escenarios
 
