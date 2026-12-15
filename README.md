@@ -58,6 +58,13 @@ python escenarios_TFG.py
 Calcula escenarios que están recogidos en un Excel, guarda un gráfico y un Excel de resultados en `resultados/`.
 
 
+```
+python escenarios_sedimentador.py
+```
+
+Calcula seis escenarios del sedimentador (de una a cuatro unidades en paralelo y dos alturas de lámina de agua), y guarda una tabla en Excel y un gráfico en `resultados/`.
+
+
 ## Tests
 
 ```
@@ -142,6 +149,20 @@ Conclusiones:
 - Con una COV más alta (15 en lugar de 10) se obtiene el mismo biogás con un reactor más pequeño (2.076 m³ frente a 3.114 m³), pero la velocidad ascensional sube a 2,23 m/h.
 
 ![Biogás por escenarios](docs/biogas_escenarios.png)
+
+
+### Sedimentador
+
+El script `escenarios_sedimentador.py` compara de una a cuatro unidades en paralelo y dos alturas de lámina de agua (5 y 3 m), y calcula qué ocurre cuando una unidad está parada y las demás reciben todo el caudal.
+
+Conclusiones:
+
+- El volumen total no depende del número de unidades (1272.7 m³ con 5 m de altura): solo se reparte el área. Con 3 m baja a 763.6 m³ y el TRH, a 3.25 h, que sigue cumpliendo el mínimo de 2 h.
+- Con una unidad parada, la velocidad ascensional sube a 1.84 m/h con dos unidades, 1.38 con tres y 1.23 con cuatro (la de diseño es 0.922 m/h). Ninguna cumple el límite de 1 m/h del TFG.
+- Con una guía de diseño de EE. UU. (máximo de 41 m³/m²·d, es decir, 1.71 m/h a caudal medio; referencia orientativa para aguas urbanas), tres y cuatro unidades cumplen con una parada y dos no.
+- La altura no cambia el área ni la velocidad ascensional: número de unidades y altura son decisiones independientes.
+
+![Escenarios del sedimentador](docs/escenarios_sedimentador.png)
 
 ## Datos
 
