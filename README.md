@@ -35,7 +35,7 @@ print(r["V_util_m3"], r["Q_biogas_Nm3_d"])
 python src/daf.py
 ```
 
-Calcula el DAF con los datos del TFG y muestra sus 14 resultados (caudal de diseño, área, ancho, largo, volumen, altura, sólidos separados, aire, fango flotante, caudal clarificado y concentraciones de salida).
+Calcula el DAF con los datos del TFG y muestra sus 18 resultados (caudal de diseño, área, ancho, largo, volumen, altura, sólidos separados, aire, fango flotante, caudal clarificado y concentraciones de salida).
 
 
 ```
