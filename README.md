@@ -65,6 +65,12 @@ python escenarios_sedimentador.py
 Calcula seis escenarios del sedimentador (de una a cuatro unidades en paralelo y dos alturas de lámina de agua), y guarda una tabla en Excel y un gráfico en `resultados/`.
 
 
+```
+python cadena_daf_sedimentador.py
+```
+
+Conecta el DAF con el sedimentador: la salida del DAF es la entrada del sedimentador. Con los datos del TFG reproduce los resultados del sedimentador.
+
 ## Tests
 
 ```
@@ -100,6 +106,17 @@ Los tests del sedimentador comprueban:
 - **Balance de caudal:** caudal de salida más caudal de fango es igual al caudal de entrada.
 - **Sin eliminación:** con rendimientos nulos, las concentraciones de salida son las de entrada.
 - **Entradas inválidas:** los datos imposibles se rechazan.
+
+
+```
+python tests/test_cadena.py
+```
+
+
+Comprueba que:
+
+- la cadena DAF → sedimentador reproduce los resultados del caso del TFG;
+- al duplicar el caudal de entrada, el área, el volumen, el fango y el caudal de salida se duplican, el diámetro se multiplica por √2 y el TRH y las concentraciones no cambian.
 
 
 ## Metodología
