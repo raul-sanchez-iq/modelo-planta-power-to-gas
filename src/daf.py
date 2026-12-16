@@ -3,6 +3,9 @@
 Calcula el dimensionamiento del equipo (área, ancho, largo, volumen, altura),
 la producción de fango flotante, el aire necesario y las concentraciones de
 salida a partir de los datos de entrada y los parámetros de diseño del TFG.
+La DQO, el nitrógeno, el fósforo y el pH no se modifican en el DAF: se reciben
+y se devuelven sin cambios para que la salida sea la entrada completa de la
+etapa siguiente.
 Las ecuaciones están en docs/especificacion_daf.md.
 """
 
@@ -15,6 +18,10 @@ def daf(
     DBO5_mg_O2_l=4000,  # DBO5 (mg O2/L)
     SST_mg_l=3500,  # sólidos en suspensión totales (mg/L)
     A_G_mg_l=800,  # aceites y grasas (mg/L)
+    DQO_mg_O2_l=8000,  # DQO (mg O2/L), no se modifica en el DAF
+    N_total_mg_l=500,  # nitrógeno total (mg/L), no se modifica en el DAF
+    P_total_mg_l=80,  # fósforo total (mg/L), no se modifica en el DAF
+    pH=7.5,  # pH, no se modifica en el DAF
     # --- Parámetros de diseño ---
     factor_seguridad=0.2,  # margen sobre el caudal nominal (fracción)
     HC_m3_m2h=5,  # carga hidráulica de operación (m3/(m2*h))
@@ -48,7 +55,15 @@ def daf(
             return None
 
     # No pueden ser negativos.
-    no_negativos = (factor_seguridad, DBO5_mg_O2_l, SST_mg_l, A_G_mg_l)
+    no_negativos = (
+        factor_seguridad,
+        DBO5_mg_O2_l,
+        SST_mg_l,
+        A_G_mg_l,
+        DQO_mg_O2_l,
+        N_total_mg_l,
+        P_total_mg_l,
+    )
     for valor in no_negativos:
         if valor < 0:
             return None
@@ -60,6 +75,10 @@ def daf(
 
     # La materia seca divide en el cálculo del fango: no puede ser 0.
     if not 0 < materia_seca <= 1:
+        return None
+
+    # El pH está entre 0 y 14.
+    if not 0 <= pH <= 14:
         return None
 
     # ---------- 2. Dimensionamiento del equipo ----------
@@ -101,6 +120,11 @@ def daf(
         "SST_s_mg_l": SST_s_mg_l,
         "DBO5_s_mg_l": DBO5_s_mg_l,
         "AG_s_mg_l": AG_s_mg_l,
+        # El DAF no modifica estos cuatro: pasan sin cambios.
+        "DQO_s_mg_l": DQO_mg_O2_l,
+        "Nt_s_mg_l": N_total_mg_l,
+        "Ft_s_mg_l": P_total_mg_l,
+        "pH_s": pH,
     }
 
 
